@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Env variables - sabse important, ye kabhi GitHub pe nahi jana chahiye
+.env
+.env.local
+.env.development
+.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Build / Temp
+dist/
+build/
+tmp/
+*.tmp
