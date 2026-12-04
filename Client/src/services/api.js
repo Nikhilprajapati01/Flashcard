@@ -1,0 +1,10 @@
+import axios from 'axios';
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api' });
+api.interceptors.request.use(cfg => {
+  const token = localStorage.getItem('token');
+  const demoId = localStorage.getItem('demoId');
+  if (token) cfg.headers.Authorization = `Bearer ${token}`;
+  if (demoId) cfg.headers['x-demo-id'] = demoId;
+  return cfg;
+});
+export default api;
