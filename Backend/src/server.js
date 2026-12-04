@@ -1,13 +1,11 @@
-import dotenv from 'dotenv';
-dotenv.config();
-
+import 'dotenv/config';
+import mongoose from 'mongoose';
 import app from './app.js';
-import { connectDB } from './config/db.js';
+import { MONGO_URI, PORT } from './config/constants.js';
 
-const PORT = process.env.PORT || 5000;
-
-// Pehle DB connect, phir server start
-await connectDB();
+mongoose.connect(MONGO_URI)
+  .then(() => console.log('MongoDB Connected'))
+  .catch((e) => console.log('MongoDB Error:', e.message));
 
 app.listen(PORT, () => {
   console.log(`Backend on http://localhost:${PORT}`);
